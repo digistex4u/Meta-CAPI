@@ -1,6 +1,0 @@
-# Meta-CAPI switched off 8 Dec 2026 (owner decision). This project now only
-# serves the track.<brand> domains as a proxy for the mycrm CRM tracker
-# (/crm/* rewrites in vercel.json). Delete this file to bring Meta-CAPI back.
-api/
-public/tracker.js
-public/admin.html

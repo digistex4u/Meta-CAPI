@@ -5,7 +5,18 @@ import { db, ensureSchema, getStoreByKey, getStoreByDomain } from '../lib/core.j
 export const maxDuration = 15;
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // Echo the caller's origin (not '*') and allow credentials: the tracker's
+  // navigator.sendBeacon() always sends credentials mode 'include', and with a
+  // JSON body that triggers a preflight that browsers reject when ACAO is '*'.
+  const origin = req.headers['origin'];
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Vary', 'Origin');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
   const d = db(); await ensureSchema(d);
